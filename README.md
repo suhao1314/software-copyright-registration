@@ -36,7 +36,7 @@ flowchart LR
 
 ## 本地预检
 
-三个脚本均在本地运行。用 Python 3.10 或更新版本，核对 Git 基线时需有 Git。PDF 预检需要单独安装 PyMuPDF。只看教程和提示词时可直接打开 Markdown。
+三个脚本均在本地运行。用 Python 3.10 或更新版本，核对 Git 基线时需有 Git。PDF 预检需要单独安装 PyMuPDF 1.24 至 1.x，导入名为 `pymupdf`。只看教程和提示词时可直接打开 Markdown。
 
 | 脚本 | 用途 |
 | --- | --- |

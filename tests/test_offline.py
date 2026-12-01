@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import fitz
+import pymupdf
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,7 +24,7 @@ def run_script(name, *args):
 
 
 def write_pdf(path, label, rows):
-    with fitz.open() as pdf:
+    with pymupdf.open() as pdf:
         page = pdf.new_page(width=595.28, height=841.89)
         page.insert_text((44, 36), "Offline Demo V1.0")
         page.insert_text((520, 815), "Page 1/1")
@@ -97,9 +97,12 @@ class OfflineChecks(unittest.TestCase):
             args = ("--source", source, "--name", "Offline Demo", "--version", "V1.0")
             checked = run_script("audit_materials.py", *args, "--manual", manual)
             self.assertEqual(checked.returncode, 0, checked.stdout or checked.stderr)
+            self.assertEqual(json.loads(checked.stdout)["result"], "pass")
             checked = run_script("audit_materials.py", *args, "--manual", short_manual)
             self.assertEqual(checked.returncode, 1, checked.stderr)
-            issues = json.loads(checked.stdout)["issues"]
+            report = json.loads(checked.stdout)
+            self.assertEqual(report["result"], "fail")
+            issues = report["issues"]
             self.assertTrue(any(issue["rule"] == "short_visible_page" for issue in issues))
 
 

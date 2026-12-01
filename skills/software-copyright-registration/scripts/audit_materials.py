@@ -19,9 +19,9 @@ from xml.etree import ElementTree
 from zipfile import BadZipFile, ZipFile
 
 try:
-    import fitz  # PyMuPDF
+    import pymupdf
 except ImportError:  # pragma: no cover - exercised on machines without PyMuPDF
-    fitz = None
+    pymupdf = None
 
 
 MM_PER_POINT = 25.4 / 72
@@ -120,7 +120,7 @@ def audit_pdf(
     details: list[dict[str, Any]] = []
     expected_identity = re.sub(r"\s+", "", f"{name}{version}").casefold()
 
-    with fitz.open(pdf_path) as document:
+    with pymupdf.open(pdf_path) as document:
         if document.needs_pass or not len(document):
             raise RuntimeError("PDF cannot be inspected")
         for index, page in enumerate(document, start=1):
@@ -288,7 +288,7 @@ def main() -> int:
             "Confirm any exception-page justification and final online-submission requirements.",
         ],
     }
-    if fitz is None:
+    if pymupdf is None:
         report["issues"].append({"rule": "pymupdf_unavailable", "severity": "error"})
         print(json.dumps(report, ensure_ascii=False))
         return 2
@@ -327,7 +327,7 @@ def main() -> int:
                 }
         else:
             report["manifest"] = {"present": False}
-    except (fitz.FileDataError, OSError, RuntimeError):
+    except (pymupdf.FileDataError, OSError, RuntimeError):
         report["issues"].append({"rule": "pdf_read_failure", "severity": "error"})
         print(json.dumps(report, ensure_ascii=False))
         return 2
