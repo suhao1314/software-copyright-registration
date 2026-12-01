@@ -1,0 +1,4 @@
+interface:
+  display_name: "软件著作权登记"
+  short_description: "定位软件版本与权属证据，带做软著登记、三轮审查和补正归档"
+  default_prompt: "用 $software-copyright-registration 带我办软著。请先查已有资料，每次告诉我当前页面该点哪里、填什么、看到什么就停。"
