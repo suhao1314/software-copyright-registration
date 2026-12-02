@@ -179,6 +179,8 @@ def main():
     parser.add_argument("action", choices=("init", "check"))
     parser.add_argument("case", type=Path)
     parser.add_argument("--as-of", type=date.fromisoformat, default=date.today())
+    parser.add_argument("--offline", action="store_true",
+                        help="Keep portal or applicant actions pending while preparing locally.")
     args = parser.parse_args()
     try:
         if args.action == "init":
@@ -188,6 +190,10 @@ def main():
             return 0
         case = json.loads(args.case.read_text(encoding="utf-8-sig"))
         result = check(case, args.case.resolve().parent, args.as_of)
+        if args.offline or case.get("intake", {}).get("user_portal_actions_deferred") is True:
+            result["normal_workflow_action"] = result["next_action"]
+            result["next_action"] = "review_local_evidence_only"
+            result["portal_actions_deferred"] = True
         print(json.dumps(result, ensure_ascii=True, indent=2))
         return 1 if result["gaps"] else 0
     except (OSError, TypeError, KeyError, ValueError, AttributeError):

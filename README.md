@@ -15,6 +15,7 @@
 | 分不清开发方式、发表日期和权利取得 | [术语与字段准备表](skills/software-copyright-registration/references/field-prep.md) |
 | 想知道全程还有几步 | [首次登记路线图](skills/software-copyright-registration/references/flow.md) |
 | 准备上传、签章或补正 | [三轮验收与本地命令](skills/software-copyright-registration/references/workflow.md) |
+| 先不登录，或有几款软件需要一起准备 | [分案整理现有材料与交叉查重](skills/software-copyright-registration/references/offline-preparation.md) |
 
 ```mermaid
 flowchart LR
@@ -36,13 +37,14 @@ flowchart LR
 
 ## 本地预检
 
-三个脚本均在本地运行。用 Python 3.10 或更新版本，核对 Git 基线时需有 Git。PDF 预检需要单独安装 PyMuPDF 1.24 至 1.x，导入名为 `pymupdf`。只看教程和提示词时可直接打开 Markdown。
+四个脚本均在本地运行。用 Python 3.10 或更新版本，核对 Git 基线时需有 Git。PDF 预检需要单独安装 PyMuPDF 1.24 至 1.x，导入名为 `pymupdf`。只看教程和提示词时可直接打开 Markdown。
 
 | 脚本 | 用途 |
 | --- | --- |
 | [case_status.py](skills/software-copyright-registration/scripts/case_status.py) | 建申报记录、指出缺项、检查材料和验收摘要 |
 | [check_baseline.py](skills/software-copyright-registration/scripts/check_baseline.py) | 将按顺序选择的源码与冻结的 Git 提交比较 |
 | [audit_materials.py](skills/software-copyright-registration/scripts/audit_materials.py) | 检查实际 PDF 页数、页眉、连续页码和正文行数，可与 DOCX 交叉校验 |
+| [compare_inventories.py](skills/software-copyright-registration/scripts/compare_inventories.py) | 比较多份私有源码清单的完整文件字节，按清单序号返回匹配，便于检查共用模板和业务实现 |
 
 在仓库根目录试一下离线入口。
 

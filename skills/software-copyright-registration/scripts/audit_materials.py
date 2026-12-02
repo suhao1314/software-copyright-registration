@@ -166,9 +166,13 @@ def audit_pdf(
         count = len(pattern.findall(corpus))
         if count:
             issues.append({"document": label, "rule": "possible_" + name_, "count": count, "severity": "error"})
-    placeholders = len(PLACEHOLDER_PATTERN.findall(corpus))
+    # Keep the page references. A UI validation message in source code may use
+    # the same words as an unfilled application template.
+    placeholder_pages = [(n, len(PLACEHOLDER_PATTERN.findall(t))) for n, t in enumerate(body_text, 1)]
+    placeholders = sum(count for _, count in placeholder_pages)
     if placeholders:
-        issues.append({"document": label, "rule": "possible_placeholder", "count": placeholders, "severity": "warning"})
+        issues.append({"document": label, "rule": "possible_placeholder", "count": placeholders,
+                       "pages": [n for n, count in placeholder_pages if count], "severity": "warning"})
     if len(details) > 60:
         issues.append({"document": label, "rule": "ordinary_deposit_exceeds_60_pages", "severity": "error"})
     if exception_pages.difference(range(1, len(details) + 1)):
